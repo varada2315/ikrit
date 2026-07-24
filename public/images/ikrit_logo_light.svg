@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" fill="none">
+  <!-- First 'i' with RED square dot -->
+  <rect x="15" y="16" width="16" height="16" fill="#E52A2A"/>
+  <rect x="15" y="38" width="16" height="42" fill="#131313"/>
+  
+  <!-- 'K' -->
+  <path d="M42 16H58V45L80 16H100L73 48L102 80H81L58 52V80H42V16Z" fill="#131313"/>
+  
+  <!-- 'R' -->
+  <path d="M110 16H138C148 16 156 22 156 32C156 40 150 46 141 48L158 80H140L125 50H125V80H110V16ZM125 29V39H136C141 39 144 37 144 34C144 31 141 29 136 29H125Z" fill="#131313"/>
+  
+  <!-- Second 'i' with YELLOW square dot -->
+  <rect x="166" y="16" width="16" height="16" fill="#FFC700"/>
+  <rect x="166" y="38" width="16" height="42" fill="#131313"/>
+  
+  <!-- 'T' -->
+  <path d="M192 16H238V29H222V80H208V29H192V16Z" fill="#131313"/>
+  
+  <!-- Tagline: FURNITURE HARDWARE -->
+  <text x="15" y="96" font-family="'Inter', 'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="700" letter-spacing="3.8" fill="#131313">FURNITURE HARDWARE</text>
+</svg>

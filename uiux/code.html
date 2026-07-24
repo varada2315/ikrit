@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>iKRiT | Premium Furniture Hardware</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Geist:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#131313",
+                    "error": "#ffb4ab",
+                    "on-secondary-fixed-variant": "#3b4857",
+                    "surface-variant": "#353534",
+                    "on-primary-fixed": "#351000",
+                    "on-secondary": "#243240",
+                    "secondary-container": "#3d4a5a",
+                    "on-error": "#690005",
+                    "tertiary-fixed-dim": "#c3c7c9",
+                    "on-tertiary-container": "#2d3133",
+                    "tertiary": "#c3c7c9",
+                    "on-primary-container": "#572000",
+                    "on-error-container": "#ffdad6",
+                    "on-surface": "#e5e2e1",
+                    "surface-tint": "#ffb693",
+                    "secondary-fixed-dim": "#bac8da",
+                    "secondary-fixed": "#d6e4f7",
+                    "on-secondary-container": "#acbacc",
+                    "on-tertiary-fixed-variant": "#434749",
+                    "on-background": "#e5e2e1",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-secondary-fixed": "#0f1d2a",
+                    "inverse-surface": "#e5e2e1",
+                    "inverse-primary": "#a04100",
+                    "error-container": "#93000a",
+                    "outline-variant": "#5a4136",
+                    "on-tertiary": "#2d3133",
+                    "surface-container": "#201f1f",
+                    "surface-container-low": "#1c1b1b",
+                    "tertiary-container": "#95999b",
+                    "surface-container-highest": "#353534",
+                    "on-tertiary-fixed": "#181c1e",
+                    "outline": "#a98a7d",
+                    "surface-dim": "#131313",
+                    "primary-fixed": "#ffdbcc",
+                    "tertiary-fixed": "#e0e3e5",
+                    "background": "#131313",
+                    "surface-bright": "#393939",
+                    "on-primary-fixed-variant": "#7a3000",
+                    "primary-container": "#ff6b00",
+                    "primary": "#ffb693",
+                    "inverse-on-surface": "#313030",
+                    "on-surface-variant": "#e2bfb0",
+                    "surface-container-high": "#2a2a2a",
+                    "primary-fixed-dim": "#ffb693",
+                    "on-primary": "#561f00",
+                    "secondary": "#bac8da"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "container-max": "1440px",
+                    "stack-md": "32px",
+                    "stack-lg": "64px",
+                    "gutter": "24px",
+                    "unit": "8px",
+                    "margin-mobile": "20px",
+                    "stack-sm": "16px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "mono-data": ["Geist"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "display-lg-mobile": ["Plus Jakarta Sans"],
+                    "label-caps": ["Geist"]
+            },
+            "fontSize": {
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 182, 147, 0.4);
+            transform: translateY(-4px);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .primary-btn {
+            background-color: #ff6b00;
+            color: white;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+            transition: transform 0.2s active, background-color 0.3s;
+        }
+
+        .primary-btn:hover {
+            background-color: #e65a00;
+        }
+
+        .secondary-btn {
+            border: 1px solid #bac8da;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .secondary-btn:hover {
+            background: rgba(186, 200, 218, 0.1);
+            border-color: #ffb693;
+        }
+
+        .metallic-text {
+            background: linear-gradient(135deg, #e5e2e1 0%, #bac8da 50%, #e5e2e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-primary-container selection:text-on-primary">
+<!-- Top Navigation Bar -->
+<nav class="bg-surface/80 backdrop-blur-xl dark:bg-surface/80 font-body-md text-body-md docked full-width top-0 sticky border-b border-white/10 shadow-sm z-50">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="font-display-lg text-headline-sm font-bold tracking-tighter text-on-surface">iKRiT</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-primary font-bold border-b-2 border-primary pb-1" href="#">Products</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">About</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Dealers</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary">search</button>
+<button class="primary-btn px-6 py-2 rounded-lg font-bold">Get Quote</button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative h-screen w-full flex items-center overflow-hidden">
+<!-- STITCH_SHADER_START:ANIMATION_3 class="absolute inset-0 w-full h-full opacity-60" -->
+<div class="absolute inset-0 w-full h-full opacity-60" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_3" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_3');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+void main() {
+    vec2 uv = v_texCoord;
+    
+    // Create a subtle metallic grain/noise
+    float noise = fract(sin(dot(uv * u_resolution.xy, vec2(12.9898, 78.233))) * 43758.5453);
+    
+    // Create soft, sweeping light gradients to mimic brushed metal
+    float light = 0.5 + 0.2 * sin(uv.x * 2.0 + u_time * 0.5) + 0.1 * cos(uv.y * 3.0 - u_time * 0.3);
+    
+    // Dark metallic grey base
+    vec3 color = vec3(0.08, 0.08, 0.08); 
+    
+    // Add subtle highlights
+    color += vec3(0.05, 0.05, 0.05) * light;
+    
+    // Add very faint orange/warm glow in corners to match brand
+    float warmGlow = distance(uv, vec2(1.0, 0.0)) * 0.3;
+    color += vec3(0.1, 0.04, 0.0) * (1.0 - warmGlow) * 0.5;
+
+    // Apply grain
+    color += noise * 0.015;
+
+    gl_FragColor = vec4(color, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_3 -->
+<div class="relative z-10 w-full px-margin-desktop max-w-container-max mx-auto">
+<div class="max-w-4xl space-y-stack-md">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface animate-fade-in">
+                    Transform Your Furniture with <span class="text-primary-container">Premium Hardware</span> that Lasts Forever
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                    Transforming Furniture Hardware, One Precision-Engineered Piece at a Time. Excellence forged in industrial strength.
+                </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="primary-btn px-8 py-4 rounded-xl font-bold text-lg active:scale-95 transition-transform">Explore Products</button>
+<button class="secondary-btn px-8 py-4 rounded-xl font-bold text-lg active:scale-95 transition-transform backdrop-blur-md">Become a Dealer</button>
+</div>
+</div>
+</div>
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce">
+<span class="material-symbols-outlined text-on-surface-variant">keyboard_double_arrow_down</span>
+</div>
+</section>
+<!-- Brand Intro -->
+<section class="py-stack-lg bg-surface relative overflow-hidden">
+<div class="px-margin-desktop max-w-container-max mx-auto reveal">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg items-center">
+<div class="space-y-stack-md">
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase">The Heritage of Precision</span>
+<h2 class="font-display-lg text-headline-md md:text-display-lg text-on-surface">Built to Last, Made for Perfection.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        At iKRiT, our journey began with an unwavering passion for excellence. We understand that the smallest components often bear the heaviest burdens. That's why every hinge, channel, and handle we produce is a testament to engineering mastery.
+                    </p>
+</div>
+<div class="relative group h-[500px] rounded-2xl overflow-hidden glass-card">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0" data-alt="A macro close-up photograph of a polished steel furniture hinge, showcasing high-precision engineering and metallic reflections in a dark industrial studio setting. The lighting is dramatic and moody, highlighting the brushed textures and orange accent glows. The overall aesthetic is premium, minimalist, and high-tech." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbSUsNalzj46niSpaIkxSYG2UgwicjvUaV0hdLdpqI6W4-HY9qhV7rShNZU68RMI4ak0ZagsW3MQkZAKD0QPOfLEq8YeG1T0iR9-bVQWVtTAj9qNxDZBgE4Lq5iqQgAZanWuFcUidmqNKGQ802JaBMWWDR0VUe7Ro6fsaqPP1IgbIQbpjLGIw9skZOtqkSi8ohUN-_PWud1pNPwF5fzq4aRlkaTXgB3jIbN_XFqmETqNMbL09uM8iaP16UZeA9AtOKm_hHj3wAsQ"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Products Bento Grid -->
+<section class="py-stack-lg bg-surface-container-lowest">
+<div class="px-margin-desktop max-w-container-max mx-auto">
+<div class="flex justify-between items-end mb-stack-lg reveal">
+<div class="space-y-2">
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase">Our Collection</span>
+<h2 class="font-display-lg text-headline-md md:text-headline-md text-on-surface">Engineered Categories</h2>
+</div>
+<a class="text-primary hover:underline font-bold flex items-center gap-2" href="#">View Catalog <span class="material-symbols-outlined">arrow_forward</span></a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter reveal">
+<!-- Large Card -->
+<div class="md:col-span-8 group relative h-[400px] glass-card rounded-2xl overflow-hidden cursor-pointer">
+<div class="absolute inset-0 z-0 transition-transform duration-700 group-hover:scale-105" data-alt="Modern architectural cabinetry featuring precision-engineered MS Telescopic Drawer Channels, shown in a luxury dark kitchen setting with warm under-cabinet lighting. The focus is on the smooth, metallic drawer runners." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDzkuKwqPZpsZqjZiqCIncLn9LfCYwhEZZKB9N9M9NA3corpzavRzRy4nIGtknO9UUk6_vu59pppfgPw7gknTutY4GK21PCbcYvctaTqthAHaRoAPjwltrRf-0mszrVF4mfnpp55qBkYGVHZhgAPn2Zd8EbaPXpYkZ7QB0SfXfiOwyjXnEBQgllKSIsPeHmzQC1J503Low6GbJjQtAU094OAnqQ2lnX5Q4hLEkIMeotMg-cVc0otYjP6ci1uJPgRI23eFtaMNfxOQ')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-80"></div>
+<div class="absolute bottom-0 left-0 p-stack-md z-10">
+<h3 class="font-headline-md text-on-surface mb-2">MS Telescopic Drawer Channels</h3>
+<p class="text-on-surface-variant max-w-md">Ultra-smooth glide technology with load-bearing capacity designed for lifetime durability.</p>
+</div>
+</div>
+<!-- Vertical Card -->
+<div class="md:col-span-4 group relative h-[400px] glass-card rounded-2xl overflow-hidden cursor-pointer">
+<div class="absolute inset-0 z-0 transition-transform duration-700 group-hover:scale-105" data-alt="Close up of a hydraulic soft close hinge mounted on a minimalist black wood cabinet door. Industrial luxury aesthetic with dramatic lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCXuYzcKDACjQ6U0_V9WsF9pkwTyLK77tpNJFLPSBTPOL-bcaHQ8WSY6XsFcceqZmwBe3zPHbnZ6nmugU6ptMj7XQCYQS4ZIe3HuJhFxqTza1isgns_JROZTrUpEgRrqoG6NlUGD_V6VkER1lPmcuLJa04zm3S4fFaWTaXpaLoGqVu-HTHcMkjjGg2J4yKiOEdn2SlwYrsNrsZeyo-n87pV8DhXo0iWSgjT_Se3_qTc97LRB-adTzRUG0q5s5-w1dLME69sgjHMUA')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-80"></div>
+<div class="absolute bottom-0 left-0 p-stack-md z-10">
+<h3 class="font-headline-sm text-on-surface mb-2">3D Clip-On Hinges</h3>
+<p class="text-on-surface-variant">Hydraulic soft-close mechanism for silent precision.</p>
+</div>
+</div>
+<!-- Small Card 1 -->
+<div class="md:col-span-6 group relative h-[300px] glass-card rounded-2xl overflow-hidden cursor-pointer">
+<div class="absolute inset-0 z-0 transition-transform duration-700 group-hover:scale-105" data-alt="A collection of designer cabinet handles and knobs made of zinc alloy, presented on a dark velvet surface with spot lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAoOQUk9SPPQs-zaks077p6xGjyuRs_LbtopOYgo6L7202a7RyIuF2DfHG4R-2196zMztOJ2-zWVW9is3uzilGtu8yYYyKsrVcfWIEIlDjUJvT4p9jYKMCKhxbHGIA88syQ6B5k-KDqBjcfyyP3SNWz-9t4qJ6MlHzXpYgbFsinVpDE2XDeMORUQQRQ0rYfZq-78iYJqJm7hjy_Cj50R8gfWPsO2S5MvID0tnH2MTS_XmVnRw9f9z8UibnzyiowQSVCqps9V3ptMw')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-80"></div>
+<div class="absolute bottom-0 left-0 p-stack-md z-10">
+<h3 class="font-headline-sm text-on-surface">Cabinet Hardware</h3>
+</div>
+</div>
+<!-- Small Card 2 -->
+<div class="md:col-span-6 group relative h-[300px] glass-card rounded-2xl overflow-hidden cursor-pointer">
+<div class="absolute inset-0 z-0 transition-transform duration-700 group-hover:scale-105" data-alt="An assortment of professional furniture fittings including connecting screws, leg levelers, and assembly accessories on a clean blueprint background." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA4iLXI2O9oK50BWLoavW9vMGOHuA2MdUAoJdy8GBTtnPsEMHEqEYMPvWlAqP4FUmqKrGu1M8XhAQ4I2nlZxNJmoRlgcd93WnsMsiiUOEsCdWGSpBD_1pI-qQa0vaZykqw3_MpSogeaxZe94U1ZxV-P-n3hX8bGDfNeCmLVhftB5Lkxngk84muXCkZgEtbwu29dVjRyp5GwlppoVXhIMc9Q55NJSoGlHpPrk5qhWSkrugffoUuzuJOCTlVVJILt6d0_YapcSMddPA')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-80"></div>
+<div class="absolute bottom-0 left-0 p-stack-md z-10">
+<h3 class="font-headline-sm text-on-surface">Furniture Fittings</h3>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Differentiator Section (USP) -->
+<section class="py-stack-lg bg-surface">
+<div class="px-margin-desktop max-w-container-max mx-auto reveal">
+<div class="text-center max-w-3xl mx-auto mb-stack-lg">
+<h2 class="font-display-lg text-headline-md md:text-headline-md text-on-surface mb-4">The Backbone of Exceptional Spaces</h2>
+<p class="text-on-surface-variant font-body-lg">We're not just building hardware - we're crafting the silent machinery that defines luxury living.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-md">
+<div class="glass-card p-stack-md rounded-2xl text-center space-y-4">
+<div class="w-16 h-16 bg-primary-container/20 rounded-full flex items-center justify-center mx-auto mb-4">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</div>
+<h3 class="font-headline-sm text-on-surface">Strength</h3>
+<p class="text-on-surface-variant">High-grade steel construction capable of sustaining extreme weight loads without compromise.</p>
+</div>
+<div class="glass-card p-stack-md rounded-2xl text-center space-y-4">
+<div class="w-16 h-16 bg-primary-container/20 rounded-full flex items-center justify-center mx-auto mb-4">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<h3 class="font-headline-sm text-on-surface">Durability</h3>
+<p class="text-on-surface-variant">Salt-spray tested and cycle-certified to ensure 20+ years of flawless performance.</p>
+</div>
+<div class="glass-card p-stack-md rounded-2xl text-center space-y-4">
+<div class="w-16 h-16 bg-primary-container/20 rounded-full flex items-center justify-center mx-auto mb-4">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">precision_manufacturing</span>
+</div>
+<h3 class="font-headline-sm text-on-surface">Precision</h3>
+<p class="text-on-surface-variant">Micron-level tolerances for seamless alignment and smooth operational feel.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Dealer & Wholesale Section -->
+<section class="py-stack-lg bg-surface-container relative">
+<div class="absolute top-0 right-0 w-1/3 h-full opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[400px] text-primary rotate-12">handshake</span>
+</div>
+<div class="px-margin-desktop max-w-container-max mx-auto reveal">
+<div class="glass-card p-stack-lg rounded-3xl border-primary/20 overflow-hidden relative">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg items-center">
+<div class="space-y-stack-md">
+<h2 class="font-display-lg text-headline-md md:text-headline-md text-on-surface">Empowering Dealers and Manufacturers</h2>
+<p class="text-body-lg text-on-surface-variant">Join our global network of professional distributors. We offer exclusive wholesale pricing, marketing support, and priority supply chains for volume orders.</p>
+<ul class="space-y-4">
+<li class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary">check_circle</span> Exclusive Bulk Pricing
+                            </li>
+<li class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary">check_circle</span> Priority Shipping &amp; Logistics
+                            </li>
+<li class="flex items-center gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary">check_circle</span> Dedicated Relationship Managers
+                            </li>
+</ul>
+<button class="primary-btn px-10 py-4 rounded-xl font-bold text-lg">Partner With Us</button>
+</div>
+<div class="relative h-[350px] rounded-2xl overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="A professional business handshake between two professionals in a high-end corporate showroom surrounded by furniture hardware display racks. The atmosphere is professional, illuminated with soft warm overhead lights, and conveys trust and industrial partnership." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoST2DjP_Ml2Zoqr_NgfPUK7dJI24tmhJVIE9_SS2ipbHODZyMosCie1KD_dDiuO0desJy0g6CKZIr-Xwcl1_NJHOp6n6PMB7LQ6X4J-incvRTqXZwttaYUyQVMvL4-IDaKjESocpaSNUxlprtO_SMc_G9nM0YeENH7jMFe-iM8iI6-G_l0PGJk-DlMFQDvMHSD8fNLyHgXqx0FsK5SkcF2AtjcayQLw_ltY9mEL05uHYvbMbhbQmXwMoamDYiWUpJsxsk9pl6-A"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest full-width border-t border-outline-variant flat no shadows">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-stack-lg px-margin-desktop py-stack-lg max-w-container-max mx-auto">
+<div class="md:col-span-1 space-y-4">
+<div class="font-display-lg text-headline-md font-bold text-on-surface">iKRiT</div>
+<p class="text-on-surface-variant font-body-md">Precision engineering for the modern world. Crafting the future of furniture hardware.</p>
+</div>
+<div class="md:col-span-1 flex flex-col gap-4">
+<h4 class="font-bold text-on-surface">Products</h4>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Telescopic Channels</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Soft-Close Hinges</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Cabinet Handles</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Furniture Fittings</a>
+</div>
+<div class="md:col-span-1 flex flex-col gap-4">
+<h4 class="font-bold text-on-surface">Quick Links</h4>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">About Us</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Dealers Program</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+</div>
+<div class="md:col-span-1 flex flex-col gap-4">
+<h4 class="font-bold text-on-surface">Contact Us</h4>
+<a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2" href="tel:9024575192">
+<span class="material-symbols-outlined text-sm">phone</span> Phone: 9024575192
+                </a>
+<a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-sm">mail</span> sales@ikrit.com
+                </a>
+<div class="flex gap-4 mt-2">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">brand_family</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">camera</span>
+</a>
+</div>
+</div>
+</div>
+<div class="px-margin-desktop py-8 border-t border-white/5 max-w-container-max mx-auto text-center md:text-left text-on-surface-variant text-sm">
+            © 2024 iKRiT Furniture Hardware. All rights reserved.
+        </div>
+</footer>
+<script>
+        // Simple Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll implementation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body></html>
